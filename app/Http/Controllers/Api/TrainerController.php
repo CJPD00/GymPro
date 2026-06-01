@@ -7,8 +7,12 @@ use App\Models\Trainer;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 
+use App\Http\Controllers\Api\UserProvisioningTrait;
+
 class TrainerController extends Controller
 {
+    use UserProvisioningTrait;
+
     /**
      * Display a listing of the resource.
      */
@@ -39,7 +43,7 @@ class TrainerController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'full_name' => 'required|max:255',
-            'email' => 'required|email|unique:trainer,email|lowercase',
+            'email' => 'required|email|unique:trainer,email|lowercase|unique:users,email',
             'phone' => 'required|digits_between:6,10',
             'specialty' => 'required|max:255',
             'status' => 'required',
@@ -64,6 +68,14 @@ class TrainerController extends Controller
             'status' => $request->status,
             'salary' => $request->salary
         ]);
+
+        // Aprovisionar usuario en `users` (rol: trainer)
+        $user = $this->provisionUser(
+            'trainer',
+            $request->full_name,
+            $request->email
+        );
+
         if (!$trainer) {
             $data = [
                 'massage' => 'Error al Crear el Entrenador',
@@ -72,9 +84,18 @@ class TrainerController extends Controller
             return response()->json($data, 500);
         }
 
+        if (!$user) {
+            $data = [
+                'message' => 'Entrenador creado pero no se pudo crear el usuario asociado',
+                'status' => 500
+            ];
+            return response()->json($data, 500);
+        }
+
         $data = [
             'message' => 'Entrenador creado correctamente',
             'trainer' => $trainer,
+            'user' => $user,
             'status' => 201
         ];
         return response()->json($data, 201);

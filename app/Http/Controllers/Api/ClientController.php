@@ -7,8 +7,13 @@ use App\Models\Client;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 
+use App\Http\Controllers\Api\UserProvisioningTrait;
+
+
 class ClientController extends Controller
 {
+    use UserProvisioningTrait;
+
     /**
      * Display a listing of the resource.
      */
@@ -39,18 +44,18 @@ class ClientController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'full_name' => 'required|max:255',
-            'email' => 'required|email|unique:client,email',
+            'email' => 'required|email|unique:client,email|unique:users,email',
             'phone' => 'required|max:20',
-            'birth_date' => 'nullable|date',
+            'birth_date' => 'required|date',
             'photo_url' => 'nullable|url',
             'trainer_id' => 'nullable|exists:trainers,id',
             'routine_id' => 'nullable|exists:routines,id',
             'driver_id' => 'nullable|exists:drivers,id',
-            'membership_type' => 'nullable|string',
-            'membership_status' => 'nullable|string',
+            'membership_type' => 'required|string',
+            'membership_status' => 'required|string',
             'membership_expiry_date' => 'nullable|date',
-            'join_date' => 'nullable|date',
-            'status' => 'nullable|string',
+            'join_date' => 'required|nullable|date',
+            'status' => 'required|string',
             'emergency_contact' => 'nullable|string',
             'notes' => 'nullable|string',
         ]);
@@ -80,6 +85,13 @@ class ClientController extends Controller
             'notes' => $request->notes
         ]);
 
+        // Aprovisionar usuario en `users` (rol: client)
+        $user = $this->provisionUser(
+            'client',
+            $request->full_name,
+            $request->email
+        );
+
         if (!$client) {
             $data = [
                 'message' => 'Error al crear el cliente',
@@ -87,9 +99,20 @@ class ClientController extends Controller
             ];
             return response()->json($data, 500);
         }
+
+        // Si por algún motivo no se pudo crear el usuario, devolvemos error.
+        if (!$user) {
+            $data = [
+                'message' => 'Cliente creado pero no se pudo crear el usuario asociado',
+                'status' => 500
+            ];
+            return response()->json($data, 500);
+        }
+
         $data = [
             'message' => 'Cliente creado correctamente',
             'client' => $client,
+            'user' => $user,
             'status' => 201
         ];
         return response()->json($data, 201);

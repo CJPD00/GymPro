@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Tymon\JWTAuth\Facades\JWTAuth;
 use Illuminate\Support\Facades\Auth;
+use Tymon\JWTAuth\Exceptions\JWTException;
 
 class AuthController extends Controller
 {
@@ -18,6 +19,7 @@ class AuthController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
             'password' => 'required|string|min:8|confirmed',
+            'role' => 'required|string|in:admin,client,trainer,receptionist,manager',
         ]);
 
         if ($validatedData->fails()) {
@@ -32,6 +34,7 @@ class AuthController extends Controller
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
+            'role' => $request->role,
         ]);
         if (!$user) {
             return response()->json([
@@ -124,10 +127,11 @@ class AuthController extends Controller
                     'type' => 'bearer',
                 ]
             ], 200);
-        } catch (\Tymon\JWTAuth\Exceptions\JWTException $e) {
+        } catch (JWTException $e) {
             return response()->json([
                 'status' => 'error',
                 'message' => 'Failed to refresh token, token invalid or expired.',
+                $e->getMessage()
             ], 400);
         }
     }
