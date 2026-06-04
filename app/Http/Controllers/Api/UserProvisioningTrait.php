@@ -16,7 +16,7 @@ trait UserProvisioningTrait
      */
     protected function provisionUser(string $role, string $name, string $email): ?User
     {
-        $defaultPassword = '123445678';
+        $defaultPassword = '12345678';
 
         $user = User::where('email', $email)->first();
         if ($user) {

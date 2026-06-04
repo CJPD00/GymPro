@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Trainer extends Model
 {
@@ -11,6 +12,7 @@ class Trainer extends Model
     protected $table = 'trainer';
 
     protected $fillable = [
+        'user_id',
         'full_name',
         'email',
         'phone',
@@ -23,5 +25,10 @@ class Trainer extends Model
     public function clients()
     {
         return $this->hasMany(Client::class, 'trainer_id');
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
     }
 }

@@ -59,7 +59,23 @@ class TrainerController extends Controller
             return response()->json($data, 400);
         }
 
+        // Aprovisionar usuario en `users` (rol: trainer)
+        $user = $this->provisionUser(
+            'trainer',
+            $request->full_name,
+            $request->email
+        );
+
+        if (!$user) {
+            $data = [
+                'massage' => 'Error al crear el usuario asociado al entrenador',
+                'status' => 500
+            ];
+            return response()->json($data, 500);
+        }
+
         $trainer = Trainer::create([
+            'user_id' => $user->id,
             'full_name' => $request->full_name,
             'email' => $request->email,
             'phone' => $request->phone,
@@ -69,24 +85,9 @@ class TrainerController extends Controller
             'salary' => $request->salary
         ]);
 
-        // Aprovisionar usuario en `users` (rol: trainer)
-        $user = $this->provisionUser(
-            'trainer',
-            $request->full_name,
-            $request->email
-        );
-
         if (!$trainer) {
             $data = [
                 'massage' => 'Error al Crear el Entrenador',
-                'status' => 500
-            ];
-            return response()->json($data, 500);
-        }
-
-        if (!$user) {
-            $data = [
-                'message' => 'Entrenador creado pero no se pudo crear el usuario asociado',
                 'status' => 500
             ];
             return response()->json($data, 500);

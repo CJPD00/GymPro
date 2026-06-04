@@ -98,7 +98,6 @@ class AuthController extends Controller
     public function logout()
     {
         try {
-            // Invalida el token explícitamente pasando el token de la petición
             $token = JWTAuth::getToken();
             JWTAuth::invalidate($token);
 
@@ -107,7 +106,6 @@ class AuthController extends Controller
                 'message' => 'Se cerro la sección satisfactoriamente',
             ], 200);
         } catch (\Tymon\JWTAuth\Exceptions\JWTException $e) {
-            // Captura el error si el token no existe o ya expiró
             return response()->json([
                 'status' => 'error',
                 'message' => 'No se pudo cerrar sesión, token no proporcionado o inválido.'
@@ -133,6 +131,52 @@ class AuthController extends Controller
                 'message' => 'Failed to refresh token, token invalid or expired.',
                 $e->getMessage()
             ], 400);
+        }
+    }
+
+    public function show(Request $request)
+    {
+
+        $user = Auth::user();
+
+        if (! $user instanceof User) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Usuario no autenticado',
+            ], 401);
+        }
+
+        switch ($user->role) {
+            case 'client':
+                $user = User::with('client')->find($user->id);
+                return response()->json([
+                    'status' => 'success',
+                    'role' => $user->role,
+                    'user' => $user->load('client'),
+                ]);
+
+            case 'trainer':
+                $user = User::with('trainer')->find($user->id);
+                return response()->json([
+                    'status' => 'success',
+                    'role' => $user->role,
+                    'user' => $user->load('trainer'),
+                ]);
+
+            case 'admin':
+            case 'receptionist':
+            case 'manager':
+                return response()->json([
+                    'status' => 'success',
+                    'role' => $user->role,
+                    'user' => $user,
+                ]);
+
+            default:
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'Rol no asignado o inválido'
+                ], 403);
         }
     }
 }

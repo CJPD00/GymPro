@@ -67,7 +67,23 @@ class ClientController extends Controller
             ];
             return response()->json($data, 422);
         }
+        // Aprovisionar usuario en `users` (rol: client)
+        $user = $this->provisionUser(
+            'client',
+            $request->full_name,
+            $request->email
+        );
+
+        if (!$user) {
+            $data = [
+                'message' => 'Cliente no pudo crear el usuario asociado',
+                'status' => 500
+            ];
+            return response()->json($data, 500);
+        }
+
         $client = Client::create([
+            'user_id' => $user->id,
             'full_name' => $request->full_name,
             'email' => $request->email,
             'phone' => $request->phone,
@@ -85,25 +101,9 @@ class ClientController extends Controller
             'notes' => $request->notes
         ]);
 
-        // Aprovisionar usuario en `users` (rol: client)
-        $user = $this->provisionUser(
-            'client',
-            $request->full_name,
-            $request->email
-        );
-
         if (!$client) {
             $data = [
                 'message' => 'Error al crear el cliente',
-                'status' => 500
-            ];
-            return response()->json($data, 500);
-        }
-
-        // Si por algún motivo no se pudo crear el usuario, devolvemos error.
-        if (!$user) {
-            $data = [
-                'message' => 'Cliente creado pero no se pudo crear el usuario asociado',
                 'status' => 500
             ];
             return response()->json($data, 500);
