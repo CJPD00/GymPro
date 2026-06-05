@@ -26,9 +26,10 @@ class Client extends Model
         'membership_expiry_date',
         'join_date',
         'status',
-        'emergency_,contact',
+        'emergency_contact',
         'notes',
     ];
+
     public function trainer()
     {
         return $this->belongsTo(Trainer::class);
