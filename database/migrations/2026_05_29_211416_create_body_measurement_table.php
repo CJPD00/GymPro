@@ -11,9 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('body_measurement', function (Blueprint $table) {
+        Schema::create('body_measurements', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('client_id')->constrained('client')->onDelete('cascade');
+            $table->foreignId('client_id')->constrained('clients')->onDelete('cascade');
             $table->string('client_name');
             $table->date('measurement_date');
             $table->decimal('weight', 5, 2)->nullable();
@@ -33,6 +33,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('body_measurement');
+        Schema::dropIfExists('body_measurements');
     }
 };

@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('exercise_routine', function (Blueprint $table) {
+        Schema::create('exercise_routines', function (Blueprint $table) {
             $table->id();
             $table->string('name');
             $table->text('description');
@@ -28,6 +28,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('exercise_routine');
+        Schema::dropIfExists('exercise_routines');
     }
 };

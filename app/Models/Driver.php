@@ -9,8 +9,6 @@ class Driver extends Model
 {
     use HasFactory;
 
-    protected $table = 'driver';
-
     protected $fillable = [
         'full_name',
         'phone',

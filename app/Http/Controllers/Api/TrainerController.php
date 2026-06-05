@@ -43,7 +43,7 @@ class TrainerController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'full_name' => 'required|max:255',
-            'email' => 'required|email|unique:trainer,email|lowercase|unique:users,email',
+            'email' => 'required|email|unique:trainers,email|lowercase|unique:users,email',
             'phone' => 'required|digits_between:6,10',
             'specialty' => 'required|max:255',
             'status' => 'required',
@@ -161,7 +161,7 @@ class TrainerController extends Controller
         }
         $validator = Validator::make($request->all(), [
             'full_name' => 'max:255',
-            'email' => 'lowercase|email|unique:trainer,email,' . $id,
+            'email' => 'lowercase|email|unique:trainers,email,' . $id,
             'phone' => 'digits_between:6,10',
             'specialty' => 'max:255',
             'salary' => 'numeric'
@@ -224,7 +224,7 @@ class TrainerController extends Controller
 
         $validator = Validator::make($request->all(), [
             'full_name' => 'required|max:255',
-            'email' => 'required|lowercase|email|unique:trainer,email,' . $id,
+            'email' => 'required|lowercase|email|unique:trainers,email,' . $id,
             'phone' => 'required|digits_between:6,10',
             'specialty' => 'required|max:255',
             'status' => 'required',

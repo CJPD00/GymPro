@@ -8,7 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 class BodyMeasurement extends Model
 {
     use HasFactory;
-    protected $table = 'body_measurement';
 
     protected $fillable = [
         'client_id',

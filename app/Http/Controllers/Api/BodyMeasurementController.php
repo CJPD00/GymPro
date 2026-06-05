@@ -36,7 +36,7 @@ class BodyMeasurementController extends Controller
     public function store(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'client_id' => 'required|exists:client,id',
+            'client_id' => 'required|exists:clients,id',
             'client_name' => 'required|max:255',
             'measurement_date' => 'required|date',
             'weight' => 'required|numeric',
@@ -119,7 +119,7 @@ class BodyMeasurementController extends Controller
             return response()->json($data, 404);
         }
         $validator = Validator::make($request->all(), [
-            'client_id' => 'sometimes|required|exists:client,id',
+            'client_id' => 'sometimes|required|exists:clients,id',
             'client_name' => 'sometimes|required|max:255',
             'measurement_date' => 'sometimes|required|date',
             'weight' => 'sometimes|required|numeric',

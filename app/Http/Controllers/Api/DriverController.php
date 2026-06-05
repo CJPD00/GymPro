@@ -37,7 +37,7 @@ class DriverController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'full_name' => 'required|max:255',
-            'email' => 'required|email|unique:driver,email|lowercase',
+            'email' => 'required|email|unique:drivers,email|lowercase',
             'phone' => 'required|digits_between:6,10',
             'vehicle' => 'required|max:255',
             'schedule' => 'required|max:255',
@@ -149,7 +149,7 @@ class DriverController extends Controller
 
         $validator = Validator::make($request->all(), [
             'full_name' => 'required|max:255',
-            'email' => 'required|email|unique:driver,email,' . $id . '|lowercase',
+            'email' => 'required|email|unique:drivers,email,' . $id . '|lowercase',
             'phone' => 'required|digits_between:6,10',
             'vehicle' => 'required|max:255',
             'schedule' => 'required|max:255',

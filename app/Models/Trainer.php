@@ -9,7 +9,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Trainer extends Model
 {
     use HasFactory;
-    protected $table = 'trainer';
 
     protected $fillable = [
         'user_id',

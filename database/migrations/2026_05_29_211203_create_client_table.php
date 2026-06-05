@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('client', function (Blueprint $table) {
+        Schema::create('clients', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
             $table->string('full_name');
@@ -19,9 +19,9 @@ return new class extends Migration
             $table->string('phone');
             $table->date('birth_date');
             $table->string('photo_url')->nullable();
-            $table->foreignId('trainer_id')->nullable()->constrained('trainer')->onDelete('set null');
-            $table->foreignId('routine_id')->nullable()->constrained('exercise_routine')->onDelete('set null');
-            $table->foreignId('driver_id')->nullable()->constrained('driver')->onDelete('set null');
+            $table->foreignId('trainer_id')->nullable()->constrained('trainers')->onDelete('set null');
+            $table->foreignId('routine_id')->nullable()->constrained('exercise_routines')->onDelete('set null');
+            $table->foreignId('driver_id')->nullable()->constrained('drivers')->onDelete('set null');
             $table->enum('membership_type', ['Mensual', 'Trimestral', 'Semestral', 'Anual']);
             $table->enum('membership_status', ['Activa', 'Vencida', 'Suspendida']);
             $table->date('membership_expiry_date')->nullable();
@@ -38,6 +38,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('client');
+        Schema::dropIfExists('clients');
     }
 };

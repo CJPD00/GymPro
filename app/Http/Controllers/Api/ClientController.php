@@ -44,12 +44,12 @@ class ClientController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'full_name' => 'required|max:255',
-            'email' => 'required|email|unique:client,email|unique:users,email',
+            'email' => 'required|email|unique:clients,email|unique:users,email',
             'phone' => 'required|max:20',
             'birth_date' => 'required|date',
             'photo_url' => 'nullable|url',
             'trainer_id' => 'nullable|exists:trainers,id',
-            'routine_id' => 'nullable|exists:routines,id',
+            'routine_id' => 'nullable|exists:exercise_routines,id',
             'driver_id' => 'nullable|exists:drivers,id',
             'membership_type' => 'required|string',
             'membership_status' => 'required|string',
@@ -230,12 +230,12 @@ class ClientController extends Controller
 
         $validator = Validator::make($request->all(), [
             'full_name' => 'sometimes|required|max:255',
-            'email' => 'sometimes|required|email|unique:client,email,' . $id,
+            'email' => 'sometimes|required|email|unique:clients,email,' . $id,
             'phone' => 'sometimes|required|max:20',
             'birth_date' => 'nullable|date',
             'photo_url' => 'nullable|url',
             'trainer_id' => 'nullable|exists:trainers,id',
-            'routine_id' => 'nullable|exists:routines,id',
+            'routine_id' => 'nullable|exists:exercise_routines,id',
             'driver_id' => 'nullable|exists:drivers,id',
             'membership_type' => 'nullable|string',
             'membership_status' => 'nullable|string',
