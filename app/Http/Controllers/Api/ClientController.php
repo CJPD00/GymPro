@@ -141,7 +141,7 @@ class ClientController extends Controller
         return response()->json($data, 200);
     }
 
-    public function showAttendance(string $id)
+    public function showAttendances(string $id)
     {
         $client = Client::find($id);
 
@@ -153,10 +153,10 @@ class ClientController extends Controller
             return response()->json($data, 404);
         }
 
-        $attendance = $client->attendances;
+        $attendances = $client->attendances;
 
         $data = [
-            'attendance' => $attendance,
+            'attendances' => $attendances,
             'status' => 200
         ];
 
